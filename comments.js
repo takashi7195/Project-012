@@ -1,6 +1,6 @@
 (() => {
-  const endpoint = "https://jxjxqfrtvdpvrifktxsf.supabase.co/functions/v1/comments";
-  const publicApiKey = "sb_publishable_ODGjHx6gmasNpY9b4kKVzQ_qIL6gq64";
+  const endpoint = "https://qqdilvshblwhnpxcazud.supabase.co/functions/v1/comments";
+  const publicApiKey = "sb_publishable_CrJIxgEn9XlcWpKLlitoHg_UVdd6_-D";
   const ofuseTipUrl = "https://ofuse.me/7de5342a";
   const aiAvatarUrl = "ai-takashi-avatar.png";
   const privacy = globalThis.ProjectCommentSafety;

@@ -45,9 +45,9 @@ const raceSelect = document.getElementById('race-select');
 const raceSelectedLabel = document.getElementById('race-selected-label');
 const raceDevelopmentText = document.getElementById('race-development-text');
 const predictionStatus = document.getElementById('prediction-status');
-const PREDICTION_ENDPOINT = 'https://jxjxqfrtvdpvrifktxsf.supabase.co/functions/v1/predictions';
+const PREDICTION_ENDPOINT = 'https://qqdilvshblwhnpxcazud.supabase.co/functions/v1/predictions';
 // Publishable keys are public client identifiers, never service-role secrets.
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ODGjHx6gmasNpY9b4kKVzQ_qIL6gq64';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_CrJIxgEn9XlcWpKLlitoHg_UVdd6_-D';
 let predictionMode = 'legacy';
 let stadiumAvailability = new Map();
 let stadiumAvailabilityReady = false;

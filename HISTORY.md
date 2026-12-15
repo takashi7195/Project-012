@@ -721,3 +721,11 @@
 - GitHub Pages公開URL: https://takashi7195.github.io/Project-012/ 。公開HTMLとcache query付きCSSを取得し、透明度85%、モバイル純黒/ウェイト600の規則を確認した。
 - 変更commit: `ce83526`（パネル透明度20%）、`b7969ba`（本文色の濃色化）、`e855728`（モバイル本文を純黒）、`cea0dbf`（モバイル本文ウェイト600）、`bb637c9`（パネル透明度15%）。すべて`main`へpush済み。最新公開commitは`bb637c9`。
 - CSS値検査と`git diff --check`は合格。Playwright画面試験およびiPhone 13 mini Safari実機での最終視認性は未確認。
+
+## 2026-12-15 — 接続先を新Supabase(Project-012b)へ切替
+
+- 旧Project-012はDB容量超過(Free 500MB)でディスク満杯となりPostgresがクラッシュループに入り復旧不能のため、新プロジェクトProject-012b(ref `qqdilvshblwhnpxcazud`、Tokyo)へ移行した。
+- `script.js`と`comments.js`の接続先URLとpublishable keyのみ変更。comments/predictions/race-ingestをProject-012bへdeploy済み、migration 27件適用済み、5分cron稼働を確認。
+- 旧DBのコメント・予想snapshotは引き継げなかった。レース情報は取得元APIから再取り込みする。
+- race-ingestは保持日数を`RACE_INGEST_RETENTION_DAYS`(既定14)で設定可能にした版をProject-012bへdeploy済み。ソースはブランチ`local-dev-env`にあり、mainへは未反映(別途反映する)。
+- 切り戻し: このコミットをrevertすれば接続先は旧Project-012に戻る(旧DBは現在停止中)。
