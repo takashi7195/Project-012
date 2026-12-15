@@ -729,3 +729,10 @@
 - 旧DBのコメント・予想snapshotは引き継げなかった。レース情報は取得元APIから再取り込みする。
 - race-ingestは保持日数を`RACE_INGEST_RETENTION_DAYS`(既定14)で設定可能にした版をProject-012bへdeploy済み。ソースはブランチ`local-dev-env`にあり、mainへは未反映(別途反映する)。
 - 切り戻し: このコミットをrevertすれば接続先は旧Project-012に戻る(旧DBは現在停止中)。
+
+## 2026-12-15 — 保持日数の設定と古いデータの自動削除を追加
+
+- `race-ingest`の取り込み範囲を`RACE_INGEST_RETENTION_DAYS`(既定14、2〜30)で設定可能にした(従来は30日固定)。Project-012bへdeploy済みの版と同じ。
+- migration `20261215000000_race_data_retention.sql`を追加。`race_data.prune_old_data(keep_days, max_races)`が、保持期間より古いレース詳細(components/projections/entries/payouts/previews/results/snapshot_races)と日付別の取り込み記録を少量ずつ削除する。races・sources・sync_tasks・race_prediction.*は削除しない。cron `race-data-retention-every-30-min`(毎時7・37分)で実行。Project-012bへ適用済み。
+- 1回の削除は最大200レース+1日分の取り込み記録、WAL約0.35MB。排他ロック、keep_days>=3、service_role限定。
+- ローカルDB(実データ14日分)で、保持14日=変化なし/保持5日=古い日付のみ削除・races不変・孤立行0・再実行は無処理を確認した。

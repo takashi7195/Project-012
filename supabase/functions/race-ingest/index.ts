@@ -123,7 +123,10 @@ async function main(mode: "today" | "yesterday" | "backfill") {
   const workerId = `edge-${crypto.randomUUID()}`;
   const today = jstDate();
   const yesterday = jstDate(new Date(Date.now() - 86_400_000));
-  const rollingStart = shiftDate(today, -29);
+  // Retention window in days (default 14). Free plan DB is 500MB and ~15MB/day is stored.
+  const retentionDaysRaw = Number(Deno.env.get("RACE_INGEST_RETENTION_DAYS") ?? "14");
+  const retentionDays = Number.isInteger(retentionDaysRaw) && retentionDaysRaw >= 2 && retentionDaysRaw <= 30 ? retentionDaysRaw : 14;
+  const rollingStart = shiftDate(today, -(retentionDays - 1));
   const configuredBackfillFrom = Deno.env.get("RACE_INGEST_BACKFILL_FROM");
   // A stale historical secret must not widen the rolling retention window.
   const backfillFrom = configuredBackfillFrom && configuredBackfillFrom > rollingStart
